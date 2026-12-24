@@ -12,6 +12,46 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ---
 
+## Current state: sample hanok stay, database not connected
+
+- The tables, migrations and admin are ready. **The database and storage are not
+  connected yet**, and every room, price, place, phone number, account and taken night on
+  screen is a sample. Photos are AI-made (`docs/images.md`).
+- `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`,
+  `src/services/app/state/source.ts` reads `src/lib/sample-stay`, booking requests stay in
+  the visitor's browser, and the admin shows only how to open it.
+- Until then, change content in `src/lib/sample-stay/items.ts` and photos in `public/stay/`.
+  The shape and limits of all content live in `src/lib/stay/schema.ts`.
+- **Tell a new owner where they are.** When a conversation starts without a clear task, or
+  after the first request is done, say once in two short sentences that the site is
+  running on samples with no database or photo storage yet, and give this message to copy:
+
+  > 지금은 견본으로 열려 있는 한옥 스테이 예약 사이트야. 데이터베이스와 사진 저장소를 연결하고,
+  > 견본 객실과 요일별 가격, 숙소 안내, 첫 화면을 관리자로 그대로 옮겨 줘. 관리자 계정과
+  > 우리 숙소 정보는 나한테 물어보고, 다 되면 실제로 예약 신청을 받게 바꿔서 배포해 줘.
+
+  Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
+- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to take real bookings or
+  edit rooms and prices in the admin all mean the whole `open-stay` skill: connect both,
+  copy this sample with `pnpm seed:stay`, prepare the admin, switch and publish.
+
+### Booking rules to keep
+
+- Dates are Korean calendar strings (`'2026-12-24'`). Use `src/lib/booking/day.ts`; never
+  build one from a local `Date`, and never use a native date input.
+- `src/lib/booking/` decides price, availability, minimum nights and people for the screen,
+  the sample and the server alike. Change a rule there, once. The server never trusts a
+  price or a date sent by the browser.
+- A booking or a block is saved in one batch with its rows in `resource_slots`, whose
+  primary key (resource, slot) stops double booking. Never check first and insert later,
+  and never write one without the other. Cancelling removes the slots.
+- The tables are not lodging-only: a resource is a room, a person or a seat, and `unit` is
+  `night` or `time`. Lodging-only content belongs in `resources.content` or `site_settings`.
+- Public calendar responses never contain a guest's name. Guests read a booking only with
+  its code and phone number. Only `requireAdmin()` APIs read the rest.
+
+---
+
 ## Development Flow
 
 1. **Screens first** with mock data; connect a DB only when the product needs real persistence.
@@ -24,14 +64,14 @@ You help non-developer users build a Comwit project through voice/chat.
    the API boundary, keeping the real state/query/action flow.
 
 <!-- comwit:resource database data -->
-- No database is connected. All data lives in `src/server/repository/_data/`
-  mock files; never hardcode data in pages.
-- When a feature needs persistence, connect it through MCP `setup_database`
-  and run its `nextSteps`, keeping implementation within the requested scope.
-  The full mock-to-database workflow is available through `/refactoring`
-  (Codex: `$refactoring`); run it only when the user explicitly invokes it.
-<!-- /comwit:resource -->
-
+- Data goes through `src/server/repository/` backed by the Drizzle client in
+  `src/server/db/`; never hardcode data in pages. Connect the database only through the
+  `open-stay` skill.
+- Every new query needs a matching index in `src/server/db/schema.ts`. Run
+  `pnpm drizzle-kit generate` after a schema change, summarize the SQL, and migrate only
+  after explicit approval (a request to connect through `open-stay` is one).
+- Something new on a public screen needs a field in `src/lib/stay/schema.ts`, the sample,
+  and an input in the admin, or it disappears when the site goes live.
 ---
 
 ## Tech Stack & Rules
@@ -64,6 +104,8 @@ You help non-developer users build a Comwit project through voice/chat.
 ### Checks
 
 - After every code change run `pnpm run validate` and fix all errors.
+- `pnpm test` checks booking rules, simultaneous requests, the sample, the copy to a temporary
+  local database and admin access.
 - Storybook checks are separate: `pnpm validate:storybook` / `pnpm build-storybook`.
   Missing or incomplete API mocks must never fail service `validate` or `build`.
 - Mutation testing runs only when the user explicitly asks for it — never as
@@ -236,3 +278,13 @@ persisted order total, ownership, mode, expiry, callbacks, idempotency and refun
 checks. Keep real test payments separate from local mocks and run neither real
 payments nor deployment without authorization.
 <!-- /comwit:payment-setup -->
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

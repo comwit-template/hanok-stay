@@ -30,10 +30,27 @@ export const config = {
   },
 
   // Deployment URL: base for absolute URLs such as og:image and sitemap. The default is
-  // https://<COMWIT_APP without svc_>.app.comwit.link. Change this line for a custom domain.
-  get SITE_URL() {
+  // https://<COMWIT_APP without svc_>.app.comwit.link. Set SITE_URL for a custom domain or
+  // when the hosted build does not receive COMWIT_APP.
+  get SITE_URL(): string | undefined {
+    if (process.env.SITE_URL) return process.env.SITE_URL;
     const app = process.env.COMWIT_APP;
     return app ? `https://${app.replace(/^svc_/, "")}.app.comwit.link` : undefined;
+  },
+  /** Exact address the admin signs in from. Local development uses the local address. */
+  get APP_URL(): string | undefined {
+    return process.env.APP_URL || config.SITE_URL;
+  },
+
+  // Admin sign-in. The initial account values are one-time and removed by `pnpm admin:create`.
+  get ADMIN_AUTH_SECRET() {
+    return process.env.ADMIN_AUTH_SECRET;
+  },
+  get ADMIN_INITIAL_EMAIL() {
+    return process.env.ADMIN_INITIAL_EMAIL;
+  },
+  get ADMIN_INITIAL_PASSWORD() {
+    return process.env.ADMIN_INITIAL_PASSWORD;
   },
 
   // Resource bindings stay in the gitignored .env locally. CG injects the

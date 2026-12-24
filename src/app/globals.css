@@ -2,18 +2,59 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 달무리채 테마. 달빛 회청 바탕, 창호지 흰색, 젖은 돌 먹색. 마루색은 고른 날짜와 단추에만 쓴다.
+   아래 색을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #edf0f1; /* 달빛 */
+  --canvas-raised: #fbfcfb; /* 창호지 */
+  --canvas-overlay: #fbfcfb;
+  --surface-subtle: #e2e7e9;
+  --fill: #d9e0e3;
+  --fill-strong: #cbd4d8;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #20272c; /* 젖은 돌 */
+  --ink-soft: #434e56;
+  --ink-muted: #5a666e;
+  --ink-subtle: #8a959c;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #d3dadd;
+  --line-strong: #aeb9be;
+
+  --brand: #96592a; /* 마루 */
+  --brand-strong: #7a451d;
+  --brand-ink: #6a3b18;
+  --brand-surface: #f3e7da;
+
+  --stone: #20272c;
+  --stone-raised: #2c353b;
+  --stone-ink: #e9eef0;
+  --stone-muted: #a9b5bb;
+  /* 달 그림. 밤하늘 원판 위에 밝은 쪽을 얹는다. */
+  --moon-night: #3d4a55;
+  --moon-lit: #fdf3d3;
+
+  --display-font: "Hahmlet Variable", var(--font-sans);
+  --text-scale: 1.07;
+  /* 문살처럼 곧은 모서리. 둥근 것은 달과 고른 날짜뿐이다. */
+  --radius: 3px;
+  --card-radius: 3px;
+  --pill-radius: 3px;
+}
+
+@theme inline {
+  --font-serif: "Hahmlet Variable", var(--font-sans);
+  --color-stone: var(--stone);
+  --color-stone-raised: var(--stone-raised);
+  --color-stone-ink: var(--stone-ink);
+  --color-stone-muted: var(--stone-muted);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +64,14 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
