@@ -24,16 +24,30 @@ You help non-developer users build a Comwit project through voice/chat.
   The shape and limits of all content live in `src/lib/stay/schema.ts`.
 - **Tell a new owner where they are.** When a conversation starts without a clear task, or
   after the first request is done, say once in two short sentences that the site is
-  running on samples with no database or photo storage yet, and give this message to copy:
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
 
-  > 지금은 견본으로 열려 있는 한옥 스테이 예약 사이트야. 데이터베이스와 사진 저장소를 연결하고,
-  > 견본 객실과 요일별 가격, 숙소 안내, 첫 화면을 관리자로 그대로 옮겨 줘. 관리자 계정과
-  > 우리 숙소 정보는 나한테 물어보고, 다 되면 실제로 예약 신청을 받게 바꿔서 배포해 줘.
+  > 이 사이트를 우리 숙소에 맞게 바꿔 줘.
+  >
+  > 상호:
+  > 하는 일:
+  > 전화번호와 이메일:
+  > 주소와 영업시간:
+  > 객실 이름과 인원:
+  > 요일별 가격과 최소 숙박:
+  > 이미 예약된 날짜와 쉬는 날:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 객실을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 예약을 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
-- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to take real bookings or
-  edit rooms and prices in the admin all mean the whole `open-stay` skill: connect both,
-  copy this sample with `pnpm seed:stay`, prepare the admin, switch and publish.
+- That message, filled in or not, means the whole `open-stay` skill: check what was given,
+  ask for the blanks once, fit the site to the stay, connect both resources, copy it with
+  `pnpm seed:stay`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to take real bookings or edit rooms and
+  prices in the admin mean the same skill from its connect step, with the sample as it is.
+- `arrivalNights()` in `src/lib/booking/stay-rules.ts` decides what a calendar cell says, and
+  the first screen and the booking calendar both use it. Do not compute it in a screen.
 
 ### Booking rules to keep
 

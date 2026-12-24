@@ -6,7 +6,7 @@ const context = vi.hoisted(() => ({ db: null as Database | null }))
 vi.mock('@/server/db', () => ({ getDb: async () => context.db! }))
 
 import { sampleFiles, seedStay } from '../scripts/seed/stay'
-import { sampleBooking, sampleStayApi } from '@/lib/sample-stay'
+import { sampleBooking, sampleData, sampleStayApi } from '@/lib/sample-stay'
 import { questionRepository, resourceRepository, siteRepository } from '@/server/repository'
 import { booking } from '@/services/app/api/booking'
 import { stay } from '@/services/app/api/stay'
@@ -20,6 +20,8 @@ const same = (value: unknown) =>
     return typeof child === 'string' ? child.replace(BASE, '') : child
   })
 
+const everything = sampleData.rooms.length + sampleData.questions.length
+
 let close: () => void
 beforeEach(async () => {
   const temporary = await temporaryDb()
@@ -29,7 +31,7 @@ beforeEach(async () => {
 afterEach(() => close())
 
 it('옮긴 뒤 손님 화면의 내용이 견본과 같다', async () => {
-  expect(await seedStay(uploads)).toEqual({ added: 5, stayKept: false })
+  expect(await seedStay(uploads)).toEqual({ added: everything, stayKept: false })
   const [mine, theirs] = await Promise.all([stay.find(), sampleStayApi.find()])
   expect(same(mine)).toEqual(same(theirs))
 })
@@ -56,14 +58,14 @@ it('다시 실행해도 두 번 들어가지 않고, 고치거나 지운 것을 
   const after = await stay.find()
   expect(after.stay.name).toBe('우리 집')
   expect(after.questions.map(({ label }) => label)).toEqual(['고친 질문'])
-  expect(after.rooms).toHaveLength(2)
+  expect(after.rooms).toHaveLength(sampleData.rooms.length - 1)
   expect((await resourceRepository.findRates([room.id])).get(room.id)!.find(({ day }) => day === '0')!.price).toBe(1)
 })
 
 it('사진을 다 올리지 못했으면 아무것도 넣지 않고, 다음 실행이 채운다', async () => {
   const missing = { ...uploads }
-  delete missing['/stay/hero.webp']
+  delete missing[sampleFiles()[0]]
   await expect(seedStay(missing)).rejects.toThrow('아직 올리지 않은')
   expect(await resourceRepository.findAll()).toEqual([])
-  expect((await seedStay(uploads)).added).toBe(5)
+  expect((await seedStay(uploads)).added).toBe(everything)
 })

@@ -71,3 +71,17 @@ export function mergeNights(rooms: RoomNights[]): Night[] {
     return { day, price: 0, state: all.some((night) => night.state === 'booked') ? 'booked' : 'closed' }
   })
 }
+
+/**
+ * 들어오는 날로 본 달력. 첫 화면과 예약 달력이 함께 쓴다.
+ * 비어 있어도 최소 숙박을 채울 수 없으면 마감이고, 값은 그날 들어올 수 있는 방 가운데 가장 낮은 값이다.
+ */
+export function arrivalNights(rooms: RoomNights[], today: Day): Night[] {
+  return mergeNights(rooms).map((night) => {
+    if (night.state !== 'open') return night
+    const free = rooms.filter((room) => canStart([room], night.day, today))
+    return free.length
+      ? { ...night, price: Math.min(...free.map(({ nights }) => nightOf(nights, night.day)!.price)) }
+      : { day: night.day, price: 0, state: 'booked' }
+  })
+}

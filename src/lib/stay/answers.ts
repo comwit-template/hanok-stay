@@ -1,8 +1,11 @@
+import type { Night } from '@/lib/booking'
 import type { Booking, Question } from './types'
 
 export const won = (value: number): string => `${value.toLocaleString('ko-KR')}원`
 /** 달력 칸에 쓰는 짧은 값. 170000 → 17만, 175000 → 17.5만 */
 export const shortWon = (value: number): string => `${Math.round(value / 1000) / 10}만`
+/** 달력 칸에 적는 말. 첫 화면과 예약 달력이 같은 말을 쓴다. */
+export const nightNote = ({ state, price }: Night): string => (state === 'open' ? shortWon(price) : state === 'closed' ? '쉼' : '마감')
 /** 15:00 → 오후 3시 */
 export function clockLabel(time: string): string {
   const [hour, minute] = time.split(':').map(Number)

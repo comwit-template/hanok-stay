@@ -11,10 +11,10 @@ export function ConnectGuide() {
     <div className="space-y-4">
       <h1 className="font-serif text-title-lg font-normal">관리자는 연결한 뒤에 열려요</h1>
       <p className="text-body-sm text-soft-foreground">
-        지금은 견본 사이트예요. 아래 글을 AI 채팅에 그대로 보내면 데이터베이스와 사진 저장소를
-        연결하고 관리자를 열어 줘요.
+        지금은 견본 사이트예요. 아래 글의 빈칸을 채워 AI 채팅에 보내면 우리 숙소에 맞게 바꾸고
+        관리자를 열어 줘요. 모르는 칸은 비워 두세요.
       </p>
-      <p className="rounded-control bg-muted p-4 text-body-sm leading-relaxed text-foreground">
+      <p className="rounded-control bg-muted p-4 text-body-sm leading-relaxed whitespace-pre-line text-foreground">
         {SETUP_PROMPT}
       </p>
       <Button

@@ -32,8 +32,8 @@ function withUploads<T>(value: T, uploads: Record<string, string>): T {
  * 다시 실행하면 없는 것만 채우고 관리자가 고치거나 지운 것은 건드리지 않는다.
  * 견본 예약 현황은 가짜이므로 옮기지 않는다. 옮긴 뒤에는 모든 밤이 비어 있다.
  */
-export async function seedStay(uploads: Record<string, string>) {
-  const { stay, rooms, questions } = withUploads(sampleData, uploads)
+export async function seedStay(uploads: Record<string, string>, data: typeof sampleData = sampleData) {
+  const { stay, rooms, questions } = withUploads(data, uploads)
   let added = 0
   for (const { slug, ...room } of rooms) {
     const { input, rates } = toResource(room satisfies RoomInput)

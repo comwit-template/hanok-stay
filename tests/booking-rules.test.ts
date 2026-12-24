@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
-  addDays, addMonths, bookableUntil, buildNights, canStart, canStay, daysFrom, formatPhone, isDay, kstToday,
+  addDays, addMonths, arrivalNights, bookableUntil, buildNights, canStart, canStay, daysFrom, formatPhone, isDay, kstToday,
   mergeNights, monthDays, moonName, peopleProblem, quote, rangeProblem, slotsOf, type Night, type StayRule,
 } from '@/lib/booking'
-import { bookingCode, readCode } from '@/lib/stay'
+import { bookingCode, nightNote, readCode } from '@/lib/stay'
 
 const rule: StayRule = { basePeople: 2, maxPeople: 4, extraPrice: 30000, minNights: 1, maxNights: 3 }
 const today = '2026-12-24'
@@ -68,6 +68,16 @@ describe('묵을 수 있는지', () => {
   it('최소 숙박을 채울 수 없는 날은 들어오는 날로 고를 수 없다', () => {
     const rooms = [{ rule: { ...rule, minNights: 2 }, nights: nights('oxooo') }]
     expect([0, 1, 2, 3, 4].map((index) => canStart(rooms, addDays(today, index), today))).toEqual([false, false, true, true, false])
+  })
+  it('비어 있어도 들어올 수 없는 밤은 마감으로, 값은 들어올 수 있는 방의 것으로 보여 준다', () => {
+    // 1월 1일처럼 두 밤부터 받는 방만 비었는데 다음 밤이 찬 날. 첫 화면과 예약 달력이 이 함수의 같은 말을 쓴다.
+    const two = { rule: { ...rule, minNights: 2 }, nights: nights('oxoox').map((night) => ({ ...night, price: 440000 })) }
+    const notes = (rooms: Parameters<typeof arrivalNights>[0]) => arrivalNights(rooms, today).map(nightNote)
+    expect(notes([two])).toEqual(['마감', '마감', '44만', '마감', '마감'])
+    // 더 싼 방이 비어 있어도 그날 들어올 수 없으면 그 값을 적지 않는다.
+    const cheap = { rule: { ...rule, minNights: 2 }, nights: nights('oxxxx') }
+    expect(notes([cheap, { rule, nights: nights('o---o').map((night) => ({ ...night, price: 330000 })) }])).toEqual(['33만', '마감', '마감', '마감', '33만'])
+    expect(notes([{ rule, nights: nights('--') }])).toEqual(['쉼', '쉼'])
   })
   it('여러 방 가운데 하나라도 되면 묵을 수 있고, 방을 옮겨 가며 묵지는 않는다', () => {
     const rooms = [{ rule, nights: nights('ox') }, { rule, nights: nights('xo') }]

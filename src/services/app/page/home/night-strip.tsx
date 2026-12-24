@@ -1,10 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { addDays, canStart, dayLabel, mergeNights, WEEKDAYS, weekday } from '@/lib/booking'
+import { addDays, arrivalNights, dayLabel, WEEKDAYS, weekday } from '@/lib/booking'
 import { Skeleton } from '@/lib/components/ui/skeleton'
 import { focusRing } from '@/lib/interaction'
-import { shortWon, type Room } from '@/lib/stay'
+import { nightNote, shortWon, type Room } from '@/lib/stay'
 import { cn } from '@/lib/utils'
 import { container, Moon, useNights } from '@/services/app/_components'
 
@@ -14,21 +14,21 @@ const NIGHTS = 14
 export function NightStrip({ rooms }: { rooms: Room[] }) {
   const { today, nights, failed } = useNights(rooms)
   if (failed) return null
-  const strip = nights ? mergeNights(nights).slice(0, NIGHTS) : null
+  const strip = nights && today ? arrivalNights(nights, today).slice(0, NIGHTS) : null
   return (
     <section aria-label="앞으로 두 주의 밤" className="border-b border-border bg-card">
       <div className="mx-auto max-w-[1280px] lg:px-8">
         <ul className="no-scrollbar flex snap-x snap-proximity scroll-px-5 overflow-x-auto px-5 lg:grid lg:grid-cols-14 lg:px-0">
           {strip
             ? strip.map((night) => {
-                const free = canStart(nights!, night.day, today!)
+                const free = night.state === 'open'
                 const label = night.day === today ? '오늘' : night.day === addDays(today!, 1) ? '내일' : WEEKDAYS[weekday(night.day)]
                 const body = (
                   <>
                     <span className="text-caption text-muted-foreground">{label}</span>
                     <span className="mt-0.5 font-serif text-[1.375rem] leading-none tabular-nums">{Number(night.day.slice(8))}</span>
                     <Moon day={night.day} className="mt-3 size-8" />
-                    <span className={cn('mt-3 text-label tabular-nums', free && 'font-semibold')}>{free ? shortWon(night.price) : '마감'}</span>
+                    <span className={cn('mt-3 text-label tabular-nums', free && 'font-semibold')}>{nightNote(night)}</span>
                   </>
                 )
                 const cell = 'flex min-w-[4.25rem] snap-start flex-col items-center py-5 lg:min-w-0 lg:py-6'

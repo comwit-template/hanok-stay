@@ -17,7 +17,8 @@ export const Editing: Story = {
   name: '고치기',
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(await canvas.findByRole('button', { name: '온달 고치기' }))
+    const [first] = await canvas.findAllByRole('button', { name: / 고치기$/ })
+    await userEvent.click(first)
     await expect(await within(document.body).findByRole('dialog')).toBeVisible()
   },
 }

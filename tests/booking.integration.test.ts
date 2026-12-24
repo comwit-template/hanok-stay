@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Database } from '@/server/db'
 import { bookings, resourceSlots } from '@/server/db/schema'
 import { temporaryDb } from './helpers'
+import { stayFixture } from './stay-fixture'
 
 const context = vi.hoisted(() => ({
   db: null as Database | null,
@@ -62,7 +63,7 @@ beforeEach(async () => {
   context.session = { user: { id: 'admin', role: 'admin', banned: false } }
   close = temporary.close
   vi.stubEnv('COMWIT_STORAGE_PUBLIC_BASE_URL', BASE)
-  await seedStay(uploads)
+  await seedStay(uploads, stayFixture)
   rooms = Object.fromEntries((await stay.find()).rooms.map((room) => [room.slug, room]))
 })
 afterEach(() => {
