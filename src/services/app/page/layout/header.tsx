@@ -37,8 +37,7 @@ export function Header({ stay }: { stay: Stay }) {
     >
       <div className="mx-auto flex h-15 max-w-[1280px] items-center gap-1 px-5 sm:h-18 sm:px-8">
         <Link href="/" className={cn('mr-auto flex min-h-11 items-center gap-2.5', onPhoto && 'lg:text-foreground', focusRing)}>
-          <BrandMark size={26} />
-          <span className="font-serif text-[1.25rem] leading-none font-normal whitespace-nowrap">{stay.name}</span>
+          <BrandMark name={stay.name} className="text-[1.5rem] sm:text-[1.625rem]" />
         </Link>
         <nav aria-label="주요 메뉴" className="hidden md:block">
           <ul className="flex">

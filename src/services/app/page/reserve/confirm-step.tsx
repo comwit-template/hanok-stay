@@ -1,8 +1,8 @@
 'use client'
 
 import { dayLabel, daysBetween } from '@/lib/booking'
-import { clockLabel, type Question, type Room, type Stay } from '@/lib/stay'
-import { pageTitle } from '@/services/app/_components'
+import { clockLabel, refundColumn, type Question, type Room, type Stay } from '@/lib/stay'
+import { pageTitle, RefundTable } from '@/services/app/_components'
 import { sampleSite } from '@/lib/site-mode'
 import type { Guest } from './guest-step'
 
@@ -29,15 +29,9 @@ export function ConfirmStep({ draft, guest, questions, stay }: { draft: { start:
       </dl>
       <h2 className="mt-9 text-title-md">신청한 다음에는</h2>
       <p className="mt-2 text-body text-soft-foreground">주인이 확인하고 예약을 확정한 뒤 전화나 문자로 알려드려요. 값은 확정된 다음 계좌로 보내 주세요.</p>
-      {stay.refund.length ? (
-        <>
-          <h2 className="mt-7 text-title-md">취소와 환불</h2>
-          <ul className="mt-2 space-y-1 text-body text-soft-foreground">
-            {stay.refund.map(({ when, rule }) => <li key={when} className="flex gap-4"><span className="w-24 shrink-0">{when}</span><span>{rule}</span></li>)}
-          </ul>
-        </>
-      ) : null}
-      {sampleSite ? <p className="mt-8 bg-primary-surface px-4 py-3 text-label text-primary-surface-foreground">지금은 견본이라 신청해도 숙소에 접수되지 않고 이 브라우저에만 남아요.</p> : null}
+      <h2 className="mt-7 mb-3 text-title-md">취소와 환불</h2>
+      <div className="text-soft-foreground"><RefundTable refund={stay.refund} only={refundColumn(stay.refund, start)} /></div>
+      {sampleSite ? <p className="mt-8 bg-primary-surface px-4 py-3 text-label text-primary-surface-foreground">지금은 신청해도 숙소에 접수되지 않고 이 브라우저에만 남아요.</p> : null}
     </>
   )
 }

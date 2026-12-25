@@ -1,5 +1,6 @@
 export * from './day'
 export * from './slots'
+export * from './holidays'
 export * from './rates'
 export * from './stay-rules'
 export * from './moon'

@@ -1,3 +1,4 @@
+import brand from '@/lib/brand.json'
 import type { ImageAsset } from '@/lib/image'
 import type { QuestionInput, RoomInput, Stay } from '@/lib/stay'
 
@@ -6,8 +7,9 @@ const wide = (name: string): ImageAsset => ({ url: `/stay/${name}.webp`, width: 
 const tall = (name: string): ImageAsset => ({ ...wide(name), width: 1024, height: 1536 })
 
 export const stay: Stay = {
-  name: '달무리채',
+  name: brand.name,
   hero: { title: '달이 먼저 와\n기다리는 집', image: wide('hero'), mobileImage: tall('hero-tall') },
+  notice: { on: true, text: '밤 9시 넘어 오시면 열쇠 번호를 문자로 드려요', from: '', until: '' },
   day: {
     title: '하룻밤이 지나는 순서',
     scenes: [
@@ -35,11 +37,26 @@ export const stay: Stay = {
     { title: '불', text: '향초와 모닥불은 쓸 수 없어요. 담배는 대문 밖에서 부탁드려요.' },
     { title: '함께 오는 동물', text: '창호지와 마루가 상하기 쉬워 반려동물은 함께 묵을 수 없어요.' },
   ],
-  refund: [
-    { when: '10일 전까지', rule: '모두 돌려드려요' },
-    { when: '5일 전까지', rule: '절반을 돌려드려요' },
-    { when: '그 뒤', rule: '돌려드리지 못해요' },
-  ],
+  // 공정거래위원회 고시 제2025-14호 소비자분쟁해결기준 별표 2 「숙박업」. 표에 없는 성수기 이틀 전은 '1일 전까지'에 든다.
+  refund: {
+    peaks: [{ from: '07-15', until: '08-24' }, { from: '12-20', until: '02-20' }],
+    rows: [
+      { days: 10, offWeekday: 0, offWeekend: 0, peakWeekday: 0, peakWeekend: 0 },
+      { days: 7, offWeekday: 0, offWeekend: 0, peakWeekday: 10, peakWeekend: 20 },
+      { days: 5, offWeekday: 0, offWeekend: 0, peakWeekday: 30, peakWeekend: 40 },
+      { days: 3, offWeekday: 0, offWeekend: 0, peakWeekday: 50, peakWeekend: 60 },
+      { days: 2, offWeekday: 0, offWeekend: 0, peakWeekday: 80, peakWeekend: 90 },
+      { days: 1, offWeekday: 10, offWeekend: 20, peakWeekday: 80, peakWeekend: 90 },
+      { days: 0, offWeekday: 20, offWeekend: 30, peakWeekday: 80, peakWeekend: 90 },
+    ],
+    notes: [
+      '성수기 예약은 확정하고 24시간 안에 취소하면 모두 돌려드려요. 들어오는 날 0시부터는 위 표를 따라요.',
+      '기상 특보나 도로 통제로 오실 수 없어 묵는 날 취소하면 모두 돌려드려요. 출발한 곳에서 오는 길이 막힌 때도 같아요.',
+      '연락 없이 오지 않으시면 당일 취소로 봐요.',
+      '숙소 사정으로 취소하면 받은 돈을 모두 돌려드리고, 그때 빼는 비율만큼 더 배상해요. 성수기에 이틀 전부터 취소하면 입으신 손해를 배상해요.',
+      '공정거래위원회 소비자분쟁해결기준(고시 제2025-14호)의 숙박업 기준이에요.',
+    ],
+  },
   around: {
     title: '걸어서 만나는 동네',
     places: [
@@ -52,18 +69,18 @@ export const stay: Stay = {
     ],
   },
   location: {
-    address: '○○시 ○○면 달마을길 12 (견본 주소)',
+    address: '경북 경주시 처마길 00',
     map: wide('map'),
     mapUrl: '',
     x: 50,
     y: 47,
     guides: [
-      { title: '차로 올 때', text: '큰길에서 달마을길로 들어와 150미터쯤 올라오면 왼쪽에 나무 대문이 보여요. 대문 옆 공터에 다섯 대까지 세울 수 있어요.' },
+      { title: '차로 올 때', text: '큰길에서 처마길로 들어와 150미터쯤 올라오면 왼쪽에 나무 대문이 보여요. 대문 옆 공터에 다섯 대까지 세울 수 있어요.' },
       { title: '기차로 올 때', text: '역에서 택시로 10분쯤 걸려요. 도착 시각을 알려 주시면 역 앞에서 기다릴 택시를 불러 드려요.' },
       { title: '밤에 도착할 때', text: '대문의 등을 켜 두고 기다려요. 밤 9시가 넘으면 열쇠 상자 번호를 문자로 보내 드려요.' },
     ],
   },
-  bank: { bank: '○○은행', account: '000-000-000000', holder: '달무리채(견본)' },
+  bank: { bank: '○○은행', account: '000-000-000000', holder: brand.name },
   contact: {
     phone: '010-0000-0000',
     hours: '오전 10시 – 오후 8시',

@@ -1,7 +1,7 @@
 'use client'
 
 import { clockLabel, won, type Room, type Stay } from '@/lib/stay'
-import { pageTitle } from '@/services/app/_components'
+import { pageTitle, RefundTable } from '@/services/app/_components'
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -51,6 +51,7 @@ export function RoomFacts({ room, stay }: { room: Room; stay: Stay }) {
           {stay.house.slice(1).map((guide) => <li key={guide.title}>{guide.text}</li>)}
         </ul>
       </Part>
+      <Part title="취소와 환불"><RefundTable refund={stay.refund} /></Part>
     </>
   )
 }

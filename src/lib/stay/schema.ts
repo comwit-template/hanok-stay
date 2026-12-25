@@ -23,6 +23,9 @@ export const imageSchema = z.object({
   height: z.number().int().positive().max(10000),
   thumb: z.string().max(500).optional(),
 })
+const day = z.string().refine(isDay, '날짜를 골라 주세요.')
+/** 달과 날. 성수기처럼 해마다 되풀이되는 기간에 쓴다. */
+const yearDay = z.string().refine((value) => /^\d{2}-\d{2}$/.test(value) && isDay(`2028-${value}`), '12-20처럼 달과 날을 적어 주세요.')
 const guides = (max: number) =>
   z.array(z.object({ title: text(30, '제목'), text: text(300, '내용') })).max(max)
 
@@ -30,6 +33,8 @@ const guides = (max: number) =>
 export const staySchema = z.object({
   name: text(20, '숙소 이름'),
   hero: z.object({ title: text(40, '첫 화면 글'), image: imageSchema, mobileImage: imageSchema }),
+  /** 첫 화면 아래 공지 한 줄. 끄거나 기간이 지나면 사라진다. 날짜를 비우면 기간이 없다. */
+  notice: z.object({ on: z.boolean(), text: optional(60), from: day.or(z.literal('')), until: day.or(z.literal('')) }),
   day: z.object({
     title: text(40, '제목'),
     scenes: z
@@ -48,7 +53,16 @@ export const staySchema = z.object({
   /** 오늘부터 몇 달 뒤까지 예약을 받는지 */
   bookableMonths: z.number().int().min(1, '한 달부터 정할 수 있어요.').max(12, '열두 달까지 정할 수 있어요.'),
   house: guides(12),
-  refund: z.array(z.object({ when: text(30, '때'), rule: text(60, '규정') })).max(8),
+  /** 들어오는 날보다 며칠 앞서 취소했는지에 따라 빼는 비율(%). days 0 은 당일. */
+  refund: z.object({
+    peaks: z.array(z.object({ from: yearDay, until: yearDay })).max(6),
+    rows: z
+      .array(z.object({ days: z.number().int().min(0).max(90), offWeekday: percent, offWeekend: percent, peakWeekday: percent, peakWeekend: percent }))
+      .max(10)
+      .refine((rows) => new Set(rows.map(({ days }) => days)).size === rows.length, '같은 날이 두 줄 있어요.')
+      .refine((rows) => rows.some(({ days }) => days === 0), '당일(0일) 줄이 있어야 해요.'),
+    notes: z.array(text(200, '환불 안내')).max(8),
+  }),
   around: z.object({
     title: text(40, '제목'),
     places: z
@@ -128,7 +142,6 @@ export const questionsSchema = z.array(questionSchema.and(z.object({ id: z.strin
 export const BOOKING_STATUS = { requested: '신청', confirmed: '확정', cancelled: '취소', done: '이용 완료' } as const
 export const bookingStatus = z.enum(['requested', 'confirmed', 'cancelled', 'done'])
 
-const day = z.string().refine(isDay, '날짜를 골라 주세요.')
 export const phoneSchema = z
   .string()
   .transform(formatPhone)

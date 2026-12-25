@@ -1,7 +1,7 @@
 import { moonAngle, moonLabel, moonName, type Day } from '@/lib/booking'
 import { cn } from '@/lib/utils'
 
-/** 그날 밤의 달. 날짜로 계산한 실제 모양이고, 보름에는 달무리를 두른다. */
+/** 그날 밤의 달. 날짜로 계산한 실제 모양이고, 보름에는 가는 고리를 두른다. */
 export function Moon({ day, className }: { day: Day; className?: string }) {
   const angle = moonAngle(day)
   const waxing = angle < 180

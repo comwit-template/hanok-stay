@@ -4,6 +4,7 @@ import { useStay } from '@/services/app/state/stay'
 import { DaySection } from './day-section'
 import { Hero } from './hero'
 import { NightStrip } from './night-strip'
+import { NoticeLine } from './notice-line'
 import { RoomDoors } from './room-doors'
 import { VillageSection } from './village-section'
 import { YardSection } from './yard-section'
@@ -16,6 +17,7 @@ export default function Home() {
     <>
       <Hero stay={info} rooms={rooms} />
       <NightStrip rooms={rooms} />
+      <NoticeLine notice={info.notice} />
       <RoomDoors rooms={rooms} />
       <YardSection yard={info.yard} />
       <DaySection day={info.day} />

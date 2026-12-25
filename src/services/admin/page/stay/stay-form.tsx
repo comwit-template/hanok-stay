@@ -4,16 +4,18 @@ import { useState } from 'react'
 import { Button } from '@/lib/components/ui/button'
 import { Checkbox } from '@/lib/components/ui/checkbox'
 import { Label } from '@/lib/components/ui/label'
+import { Switch } from '@/lib/components/ui/switch'
 import { TextField } from '@/lib/components/ui/text-field'
 import { TimePicker } from '@/lib/components/ui/time-picker'
 import { questionsSchema, staySchema, type Stay } from '@/lib/stay'
-import { AdminSection, ImageField, NumberInput, PickChips, RowsEditor, TextInput } from '@/services/admin/_components'
+import { AdminSection, DateField, ImageField, NumberInput, PickChips, RowsEditor, TextInput } from '@/services/admin/_components'
 import type { EditedQuestion, StayContent } from '@/services/admin/state/stay'
 import { MapPicker } from './map-picker'
+import { RefundRows } from './refund-rows'
 
 /** 어느 묶음이 잘못됐는지 사람이 읽는 이름으로 알려 준다. */
 const PLACES: Record<string, string> = {
-  name: '첫 화면', hero: '첫 화면', yard: '마당 사진', day: '하룻밤 순서', hours: '시간', bookableMonths: '예약 받기', house: '이용 안내', refund: '취소와 환불',
+  name: '첫 화면', hero: '첫 화면', notice: '공지 한 줄', yard: '마당 사진', day: '하룻밤 순서', hours: '시간', bookableMonths: '예약 받기', house: '이용 안내', refund: '취소와 환불',
   around: '둘레', location: '오시는 길', bank: '입금 계좌', contact: '연락처',
 }
 const KINDS = { choice: '고르기', text: '적기' } as const
@@ -24,7 +26,7 @@ export function StayForm({ initial, busy, onSave }: { initial: StayContent; busy
   const [target, setTarget] = useState(0)
   const [error, setError] = useState<string | null>(null)
   /** 묶음 하나의 일부만 바꾼다. */
-  const set = <K extends 'hero' | 'yard' | 'day' | 'hours' | 'around' | 'location' | 'bank' | 'contact'>(key: K, change: Partial<Stay[K]>) => {
+  const set = <K extends 'hero' | 'notice' | 'refund' | 'yard' | 'day' | 'hours' | 'around' | 'location' | 'bank' | 'contact'>(key: K, change: Partial<Stay[K]>) => {
     setError(null)
     setStay((now) => ({ ...now, [key]: { ...now[key], ...change } }))
   }
@@ -35,7 +37,7 @@ export function StayForm({ initial, busy, onSave }: { initial: StayContent; busy
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
-    const parsed = staySchema.safeParse(stay)
+    const parsed = staySchema.safeParse({ ...stay, refund: { ...stay.refund, notes: stay.refund.notes.map((note) => note.trim()).filter(Boolean) } })
     if (!parsed.success) {
       const [issue] = parsed.error.issues
       return setError(`${PLACES[String(issue.path[0])] ?? ''}: ${issue.message}`)
@@ -54,6 +56,15 @@ export function StayForm({ initial, busy, onSave }: { initial: StayContent; busy
         <div className="flex flex-wrap gap-8">
           <ImageField label="큰 화면 사진 (가로)" image={stay.hero.image} onChange={(image) => image && set('hero', { image })} />
           <ImageField label="휴대폰 사진 (세로)" image={stay.hero.mobileImage} onChange={(mobileImage) => mobileImage && set('hero', { mobileImage })} />
+        </div>
+      </AdminSection>
+
+      <AdminSection title="공지 한 줄" description="첫 화면의 밤 줄 아래에 보여요. 날짜를 비우면 끌 때까지 보여요.">
+        <Label className="flex min-h-11 items-center gap-3 text-label"><Switch checked={stay.notice.on} onCheckedChange={(on) => set('notice', { on })} /> 보이기</Label>
+        <TextInput label="글" value={stay.notice.text} onChange={(text) => set('notice', { text })} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <DateField label="보이는 첫날" value={stay.notice.from} clear="바로" onChange={(from) => set('notice', { from })} />
+          <DateField label="보이는 마지막 날" value={stay.notice.until} clear="끌 때까지" onChange={(until) => set('notice', { until })} />
         </div>
       </AdminSection>
 
@@ -107,15 +118,18 @@ export function StayForm({ initial, busy, onSave }: { initial: StayContent; busy
         <Guides rows={stay.house} noun="안내" onChange={(house) => put({ house })} />
       </AdminSection>
 
-      <AdminSection title="취소와 환불">
-        <RowsEditor rows={stay.refund} noun="규정" blank={() => ({ when: '', rule: '' })} onChange={(refund) => put({ refund })}>
-          {(row, change) => (
+      <AdminSection title="취소와 환불" description="공정거래위원회 소비자분쟁해결기준의 숙박업 표를 넣어 두었어요. 권고 기준이라 바꿀 수 있지만, 손님에게 불리하게 바꾸면 다툼이 생기기 쉬워요.">
+        <RefundRows rows={stay.refund.rows} onChange={(rows) => set('refund', { rows })} />
+        <p className="pt-4 text-label font-semibold">성수기</p>
+        <RowsEditor rows={stay.refund.peaks} noun="성수기" blank={() => ({ from: '', until: '' })} onChange={(peaks) => set('refund', { peaks })}>
+          {(peak, change) => (
             <>
-              <TextInput label="언제까지" value={row.when} onChange={(when) => change({ when })} />
-              <TextInput label="얼마나" value={row.rule} onChange={(rule) => change({ rule })} />
+              <TextInput label="첫날" value={peak.from} placeholder="07-15" onChange={(from) => change({ from })} />
+              <TextInput label="마지막 날" value={peak.until} placeholder="08-24" onChange={(until) => change({ until })} />
             </>
           )}
         </RowsEditor>
+        <TextInput label="덧붙이는 안내" multiline helperText="한 줄에 하나씩 적어 주세요." value={stay.refund.notes.join('\n')} onChange={(value) => set('refund', { notes: value.split('\n') })} />
       </AdminSection>
 
       <AdminSection title="둘레">

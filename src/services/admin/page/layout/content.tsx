@@ -29,9 +29,9 @@ const navGroups: AdminNavGroup[] = [
 ]
 
 const adminBrand = (
-  <span className="flex items-center gap-2 text-primary">
-    <BrandMark size={28} />
-    <span className="font-serif text-title-md leading-none font-normal text-foreground">숙소 관리</span>
+  <span className="flex items-baseline gap-3 text-foreground">
+    <BrandMark className="text-[1.375rem]" />
+    <span className="text-label font-normal text-muted-foreground">숙소 관리</span>
   </span>
 )
 

@@ -42,6 +42,8 @@
 }
 
 @theme inline {
+  /* 로고 글자에만 쓴다. */
+  --font-brand: "Song Myung", "Hahmlet Variable", serif;
   --font-serif: "Hahmlet Variable", var(--font-sans);
   --color-stone: var(--stone);
   --color-stone-raised: var(--stone-raised);

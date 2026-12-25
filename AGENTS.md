@@ -21,7 +21,8 @@ You help non-developer users build a Comwit project through voice/chat.
   `src/services/app/state/source.ts` reads `src/lib/sample-stay`, booking requests stay in
   the visitor's browser, and the admin shows only how to open it.
 - Until then, change content in `src/lib/sample-stay/items.ts` and photos in `public/stay/`.
-  The shape and limits of all content live in `src/lib/stay/schema.ts`.
+  The shape and limits of all content live in `src/lib/stay/schema.ts`. The name on every
+  screen comes from `src/lib/brand.json`; never type it anywhere else.
 - **Tell a new owner where they are.** When a conversation starts without a clear task, or
   after the first request is done, say once in two short sentences that the site is
   running on samples with no database or photo storage yet, and give this message to
@@ -51,6 +52,10 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ### Booking rules to keep
 
+- `src/lib/stay/refund.ts` decides what a cancelled booking gets back, from the table in
+  `stay.refund`. The sample table is the Korea Fair Trade Commission notice 2025-14 (lodging).
+  Weekend means Friday, Saturday and the night before a holiday (`src/lib/booking/holidays.ts`,
+  lunar dates known through 2030).
 - Dates are Korean calendar strings (`'2026-12-24'`). Use `src/lib/booking/day.ts`; never
   build one from a local `Date`, and never use a native date input.
 - `src/lib/booking/` decides price, availability, minimum nights and people for the screen,

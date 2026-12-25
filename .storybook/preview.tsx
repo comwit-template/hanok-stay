@@ -1,6 +1,7 @@
 import type { Preview } from '@storybook/nextjs-vite'
 import { RootLayoutClient } from '../src/lib/layout/client'
 import '@fontsource-variable/hahmlet'
+import '@fontsource/song-myung/400.css'
 import '../src/app/globals.css'
 import './preview.css'
 import { withPageShell } from './stories/shell'
@@ -11,7 +12,7 @@ import { initialUserForPage } from './mocks/session'
 const preview: Preview = {
   beforeEach(context) {
     resetData()
-    localStorage.removeItem('dalmurichae:sample-bookings')
+    localStorage.removeItem('stay:sample-bookings')
     adminUser.getMe.mockReset().mockImplementation(async () =>
       initialUserForPage(context.title, context.parameters.nextjs?.navigation?.pathname),
     )

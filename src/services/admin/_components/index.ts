@@ -28,6 +28,7 @@ export {
   type AdminNavGroup,
 } from './admin-shell'
 export { ImageField, ImagesField, RowButtons, moved } from './upload-fields'
+export { DateField } from './date-field'
 export { PickChips } from './pick-chips'
 export { RowsEditor } from './rows-editor'
 export { NumberInput, TextInput } from './text-input'

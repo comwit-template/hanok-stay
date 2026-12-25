@@ -1,6 +1,6 @@
 import type { Booking } from '@/lib/stay'
 
-const KEY = 'dalmurichae:sample-bookings'
+const KEY = 'stay:sample-bookings'
 // 저장을 막은 미리보기 창에서도 화면을 끝까지 볼 수 있게 이 창에만 기억해 둔다.
 let memory: Booking[] = []
 

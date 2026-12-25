@@ -32,7 +32,7 @@ Run only the missing steps. Never print environment values.
 
 1. **Check what was given.** Read the message, any attached files and
    `src/lib/sample-stay/items.ts`. Note what is filled in, what is blank and what still
-   says 달무리채 or a placeholder. If the site is already live, change it in the admin
+   says 에이브 or a placeholder. If the site is already live, change it in the admin
    instead of the sample files and skip to what is missing.
 2. **Ask for the blanks once.** One message with everything you still need: the blank
    lines, check-in and check-out times, each room's size and extra-person price, refund
@@ -42,7 +42,7 @@ Run only the missing steps. Never print environment values.
    sample there and list it at the end. Keep working on what is already known.
 3. **Fit the site to the stay.** Change every place in the table below, then open the
    home, `/rooms`, one room, `/reserve`, `/around` and `/location` at 1440px and 390px.
-   `grep -rn "달무리채" src public docs/brand` must find nothing.
+   `grep -rn "에이브" src docs/brand README.md` must find nothing.
 4. **Say what will happen.** A database and a public file storage will be created, the
    site copied in, and switched to the real one at the end. The setup message or a request
    to connect is the approval for the remaining steps, migration included: go on without
@@ -82,8 +82,9 @@ the end.
 
 | What | Where |
 | --- | --- |
-| Name, first-screen title, contact, address, opening hours, check-in and check-out, house rules, refund, bank account, business numbers | `stay` in `src/lib/sample-stay/items.ts`. Header, footer and the guide screens follow it. |
-| Name, tab titles and search descriptions | `src/lib/seo/site-config.ts` (also the app name) and `buildMetadata` in `src/app/(app)/rooms/page.tsx`, `around/page.tsx` and `location/page.tsx` |
+| First-screen title, the notice line, contact, address, opening hours, check-in and check-out, house rules, refund, bank account, business numbers | `stay` in `src/lib/sample-stay/items.ts`. Header, footer and the guide screens follow it. |
+| Name | `src/lib/brand.json`: `name`, and `initial` for the app icon. Logo, tab titles, app name, account holder and share image read it. |
+| Tab titles and search descriptions | `src/lib/seo/site-config.ts` and `buildMetadata` in `src/app/(app)/rooms/page.tsx`, `around/page.tsx` and `location/page.tsx` |
 | Rooms, people, minimum nights, weekday prices | `rooms` in `items.ts`. `week(weekdays, friday, saturday)` sets the prices. Replace the sample rooms; do not mix them with real ones. |
 | What guests are asked | `questions` in the same file |
 | Neighbourhood and map | `around` and `location` in the same file. The map is a drawing of an invented village: replace `map`, or point the pins (`x`, `y` in percent) at the right places. Remove sample places that do not exist. |
@@ -91,9 +92,10 @@ the end.
 | Colors | The `:root` block under "숙소 테마" in `src/app/globals.css`, the same background in `src/app/manifest.ts` and `themeColor` in `src/app/layout.tsx`. Keep text contrast at 4.5:1 or more. |
 | Heading font | The `@fontsource-variable` package imported in `src/app/layout.tsx` and `.storybook/preview.tsx`, `--display-font` and `--font-serif` |
 | Photos | `public/stay/`, with a 640px copy named `-s`. Use the owner's photos and set their sizes. Without photos, keep the sample ones that still fit and give the owner the list of what to replace. |
-| Mark beside the name | `src/lib/components/brand-mark.tsx` |
-| Favicon, app icon | `pnpm brand:icons <square picture>` |
-| Share image | Edit `docs/brand/og.html`, open it at 1200×630 and save the screenshot as `public/og.png` |
+| Logo | Letters only, `src/lib/components/brand-mark.tsx`; its font is `--font-brand` in `globals.css` |
+| Favicon, app icon | Serve the repository folder (`python3 -m http.server`), open `/docs/brand/icon.html` at 1024×1024, save the screenshot and run `pnpm brand:icons <screenshot>`; or pass the owner's square logo |
+| Share image | Open `/docs/brand/og.html` the same way at 1200×630 and save the screenshot as `public/og.png` |
+| Refund table | `stay.refund` in `items.ts`: percent kept back by days before check-in, peak periods and notes. It is a recommendation, so follow the owner, but tell them when their rule is harsher for guests. Remove the line naming the notice if the table no longer follows it. |
 
 ## If something fails
 

@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- 탭과 앱 아이콘의 원본. 글자는 src/lib/brand.json 의 initial. 1024×1024 로 찍어 pnpm brand:icons <사진> 에 넣는다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/song-myung/400.css" />
+<style>
+  body {
+    display: grid;
+    width: 1024px;
+    height: 1024px;
+    margin: 0;
+    place-items: center;
+    background: #20272c;
+    color: #fbfcfb;
+    font: 400 660px/1 "Song Myung", serif;
+  }
+</style>
+<span></span>
+<script>
+  fetch("../../src/lib/brand.json")
+    .then((file) => file.json())
+    .then(({ initial }) => (document.querySelector("span").textContent = initial));
+</script>

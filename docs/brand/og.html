@@ -1,7 +1,9 @@
 <!doctype html>
-<!-- 공유 이미지의 원본. 이름, 한 줄, 사진, 색을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<!-- 공유 이미지의 원본. 이름은 src/lib/brand.json 에서 읽는다. 저장소 폴더에서 python3 -m http.server 를 켜고
+     /docs/brand/og.html 을 1200×630 화면으로 열어 찍은 것이 public/og.png 다. -->
 <meta charset="utf-8" />
 <link rel="stylesheet" href="../../node_modules/@fontsource-variable/hahmlet/index.css" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/song-myung/400.css" />
 <style>
   body {
     width: 1200px;
@@ -15,21 +17,25 @@
   }
   h1 {
     position: absolute;
-    top: 218px;
+    top: 212px;
     left: 74px;
     margin: 0;
-    font-size: 72px;
-    font-weight: 300;
-    line-height: 1.2;
+    font: 400 82px/1.2 "Song Myung", serif;
+    letter-spacing: 0.2em;
   }
   p {
     position: absolute;
-    top: 325px;
-    left: 74px;
+    top: 328px;
+    left: 76px;
     margin: 0;
     color: #434e56;
     font-size: 25px;
   }
 </style>
-<h1>달무리채</h1>
+<h1></h1>
 <p>한옥 세 채에서 보내는 하룻밤</p>
+<script>
+  fetch("../../src/lib/brand.json")
+    .then((file) => file.json())
+    .then(({ name }) => (document.querySelector("h1").textContent = name));
+</script>

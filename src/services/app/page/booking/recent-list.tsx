@@ -14,7 +14,7 @@ export function RecentList() {
   return (
     <section>
       <h2 className={sectionTitle}>이 브라우저에서 신청한 예약</h2>
-      <p className="mt-2 text-label text-muted-foreground">견본이라 숙소에는 접수되지 않았어요.</p>
+      <p className="mt-2 text-label text-muted-foreground">숙소에는 접수되지 않았어요.</p>
       <ul className="mt-6 divide-y divide-border border-y border-border">
         {booking.recent.data.map((item) => (
           <li key={item.id}>

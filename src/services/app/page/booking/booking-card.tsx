@@ -1,10 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { dayLabel, daysFrom } from '@/lib/booking'
+import { dayLabel, daysFrom, kstToday } from '@/lib/booking'
 import { Button } from '@/lib/components/ui/button'
 import { sampleSite } from '@/lib/site-mode'
-import { clockLabel, won, type Booking, type Room, type Stay } from '@/lib/stay'
+import { clockLabel, refundOn, won, type Booking, type Room, type Stay } from '@/lib/stay'
 import { cn } from '@/lib/utils'
 import { container, Moon, pageTitle, Photo } from '@/services/app/_components'
 import { useBooking } from '@/services/app/state/booking'
@@ -20,6 +20,7 @@ export function BookingCard({ booking: item, stay, room }: { booking: Booking; s
   const booking = useBooking((state) => ({ busy: state.busy, actions: state.actions }))
   const head = HEADS[item.status]
   const live = item.status === 'requested' || item.status === 'confirmed'
+  const refund = refundOn(stay.refund, item, kstToday())
   const rows = [
     ['예약번호', item.code],
     ['들어오는 날', `${dayLabel(item.start)} ${clockLabel(stay.hours.checkIn)}부터`],
@@ -35,7 +36,7 @@ export function BookingCard({ booking: item, stay, room }: { booking: Booking; s
       <div>
         <h1 className={pageTitle}>{head.title}</h1>
         <p className="mt-2 text-body text-soft-foreground">{head.text}</p>
-        {sampleSite ? <p className="mt-5 bg-primary-surface px-4 py-3 text-label text-primary-surface-foreground">견본이라 실제로는 접수되지 않았어요. 이 브라우저에만 남아 있어요.</p> : null}
+        {sampleSite ? <p className="mt-5 bg-primary-surface px-4 py-3 text-label text-primary-surface-foreground">실제로 접수되지는 않았고 이 브라우저에만 남아 있어요.</p> : null}
         <dl className="mt-7 divide-y divide-border border-y border-border">
           {rows.map(([name, value]) => (
             <div key={name} className="grid gap-0.5 py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-6">
@@ -66,6 +67,13 @@ export function BookingCard({ booking: item, stay, room }: { booking: Booking; s
               <h2 className="mt-7 border-t border-border pt-6 text-title-md">입금 계좌</h2>
               <p className="mt-2 text-body tabular-nums">{stay.bank.bank} {stay.bank.account}</p>
               <p className="text-label text-muted-foreground">{stay.bank.holder}{item.status === 'requested' ? ' · 확정된 다음 보내 주세요' : ''}</p>
+            </>
+          ) : null}
+          {item.status === 'confirmed' ? (
+            <>
+              <h2 className="mt-7 border-t border-border pt-6 text-title-md">오늘 취소하면</h2>
+              <p className="mt-2 text-body tabular-nums">{won(refund.back)}을 돌려드려요</p>
+              {refund.percent ? <p className="text-label text-muted-foreground">{won(refund.fee)}({refund.percent}%)을 뺀 값이에요</p> : null}
             </>
           ) : null}
         </div>

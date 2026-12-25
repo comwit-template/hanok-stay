@@ -17,6 +17,9 @@ describe('견본', () => {
   it('쓰는 사진이 모두 있다', () => {
     expect(sampleFiles().filter((file) => !existsSync(`public${file}`))).toEqual([])
   })
+  it('손님에게 보이는 글에 견본 꼬리표가 없다', () => {
+    expect(JSON.stringify(sampleData)).not.toContain('견본')
+  })
   it('세팅 프롬프트가 어디서나 같은 글이고, 채울 빈칸이 줄마다 하나씩 있다', () => {
     // 인용 표시와 들여쓰기만 떼고 줄까지 비교한다.
     for (const file of ['README.md', 'AGENTS.md'])

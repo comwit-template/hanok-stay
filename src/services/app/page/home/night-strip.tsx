@@ -54,7 +54,7 @@ export function NightStrip({ rooms }: { rooms: Room[] }) {
               ))}
         </ul>
       </div>
-      <p className={cn(container, 'pb-4 text-caption text-muted-foreground lg:text-center')}>그날 뜨는 달과 가장 낮은 하룻밤 값이에요. 밤을 누르면 그날부터 골라요.</p>
+      <p className={cn(container, 'pb-4 text-caption text-muted-foreground lg:text-center')}>그날 뜨는 달과 가장 낮은 하룻밤 값이에요.<span className="hidden sm:inline"> 밤을 누르면 그날부터 골라요.</span></p>
     </section>
   )
 }
