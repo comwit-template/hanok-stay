@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 
 const menu = [
   { href: '/rooms', label: '객실' },
-  { href: '/around', label: '둘레' },
+  { href: '/around', label: '주변 안내' },
   { href: '/location', label: '오시는 길' },
   { href: '/booking', label: '예약 확인' },
 ]
@@ -54,7 +54,7 @@ export function Header({ stay }: { stay: Stay }) {
           </ul>
         </nav>
         <Button asChild className="ml-3 hidden h-11 px-5 md:inline-flex">
-          <Link href="/reserve">빈 방 찾기</Link>
+          <Link href="/reserve">빈 객실 찾기</Link>
         </Button>
         <Button asChild variant="plain" size="none" className="-mr-2 grid size-11 place-items-center md:hidden">
           <a href={`tel:${stay.contact.phone}`} aria-label="전화하기">

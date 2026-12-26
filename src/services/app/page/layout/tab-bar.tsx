@@ -8,8 +8,8 @@ import { cn } from '@/lib/utils'
 const tabs = [
   { href: '/', label: '홈', icon: HouseIcon },
   { href: '/rooms', label: '객실', icon: LayoutGridIcon },
-  { href: '/reserve', label: '빈 방 찾기', icon: CalendarDaysIcon },
-  { href: '/around', label: '둘레', icon: CompassIcon },
+  { href: '/reserve', label: '빈 객실 찾기', icon: CalendarDaysIcon },
+  { href: '/around', label: '주변 안내', icon: CompassIcon },
   { href: '/booking', label: '예약 확인', icon: SearchIcon },
 ]
 /** 예약하는 중이거나 객실을 고르는 화면은 아래에 그 화면의 단추를 둔다. */
@@ -30,7 +30,7 @@ export function TabBar() {
                 <Link
                   href={href}
                   aria-current={current ? 'page' : undefined}
-                  className={cn('flex h-15 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium', current ? 'text-primary' : 'text-muted-foreground')}
+                  className={cn('flex h-15 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium', href === '/reserve' ? 'bg-primary text-primary-foreground' : current ? 'text-primary' : 'text-muted-foreground')}
                 >
                   <Icon className="size-[1.375rem]" aria-hidden="true" />
                   {label}

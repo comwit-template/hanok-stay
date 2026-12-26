@@ -8,8 +8,8 @@ export function DateStep({ draft, nights, today }: { draft: Draft; nights: RoomN
   const { start, end, go } = draft
   return (
     <>
-      <h1 className={pageTitle}>{start && !end ? '언제 나가세요?' : '언제 묵으세요?'}</h1>
-      <p className="mt-2 mb-6 text-body text-soft-foreground lg:mb-8">밤마다 가장 낮은 값이에요. 작은 달이 뜬 날은 보름이에요.</p>
+      <h1 className={pageTitle}>{start && !end ? '체크아웃 날짜 선택' : end ? '숙박 일정 확인' : '체크인 날짜 선택'}</h1>
+      <p className="mt-2 mb-6 text-body text-soft-foreground lg:mb-8">1박 최저 요금입니다. 보름날에는 달 표시가 있습니다.</p>
       {nights && today ? (
         <StayCalendar stacked rooms={nights} today={today} value={{ start, end }} onChange={(pick) => go({ in: pick.start, out: pick.end })} />
       ) : (

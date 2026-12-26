@@ -8,7 +8,7 @@ const COUNTS = ['', '한', '두', '세', '네', '다섯', '여섯']
 
 /**
  * 넓은 화면은 닫힌 창호지 문 위에, 휴대폰은 하늘 위에 글을 둔다.
- * 아래의 밤 줄과 공지(휴대폰은 하단 탭까지)를 뺀 높이만 써서 열네 밤의 값이 첫 화면에 다 보인다.
+ * 아래의 요금표(휴대폰은 하단 탭까지)를 뺀 높이만 써서 열네 밤의 값이 첫 화면에 다 보인다.
  */
 export function Hero({ stay, rooms }: { stay: Stay; rooms: Room[] }) {
   const { title, image, mobileImage } = stay.hero
@@ -34,7 +34,7 @@ export function Hero({ stay, rooms }: { stay: Stay; rooms: Room[] }) {
         </h1>
         {rooms.length ? (
           <p className="mt-3 text-label [text-shadow:0_1px_12px_rgb(30_50_90/.5)] lg:mt-6 lg:text-body lg:text-soft-foreground lg:[text-shadow:none]">
-            한옥 {COUNTS[rooms.length] ?? rooms.length} 채 · 하룻밤 {shortWon(from)} 원부터
+            한옥 {COUNTS[rooms.length] ?? rooms.length} 채 · 1박 {shortWon(from)} 원부터
           </p>
         ) : null}
       </div>

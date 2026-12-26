@@ -10,10 +10,10 @@ import { container, Moon, pageTitle, Photo } from '@/services/app/_components'
 import { useBooking } from '@/services/app/state/booking'
 
 const HEADS: Record<Booking['status'], { title: string; text: string }> = {
-  requested: { title: '신청이 들어갔어요', text: '주인이 확인하고 있어요. 확정되면 적어 주신 번호로 알려드려요.' },
-  confirmed: { title: '예약이 확정됐어요', text: '아래 계좌로 값을 보내 주시면 준비를 마칠게요.' },
-  cancelled: { title: '취소된 예약이에요', text: '다른 날짜가 필요하면 다시 골라 주세요.' },
-  done: { title: '잘 다녀가셨나요?', text: '묵어 주셔서 고마워요.' },
+  requested: { title: '예약 확정 대기 중', text: '예약 신청을 접수했습니다. 숙소에서 전화나 문자로 확정 여부를 안내합니다. 확정 후 입금해 주세요.' },
+  confirmed: { title: '예약 확정', text: '숙박 요금은 아래 계좌로 입금해 주세요.' },
+  cancelled: { title: '예약 취소', text: '취소한 예약입니다. 다른 날짜로 다시 신청할 수 있습니다.' },
+  done: { title: '이용 완료', text: '이용하신 객실과 숙박 요금을 확인할 수 있습니다.' },
 }
 
 export function BookingCard({ booking: item, stay, room }: { booking: Booking; stay: Stay; room?: Room }) {
@@ -23,20 +23,27 @@ export function BookingCard({ booking: item, stay, room }: { booking: Booking; s
   const refund = refundOn(stay.refund, item, kstToday())
   const rows = [
     ['예약번호', item.code],
-    ['들어오는 날', `${dayLabel(item.start)} ${clockLabel(stay.hours.checkIn)}부터`],
-    ['나가는 날', `${dayLabel(item.end)} ${clockLabel(stay.hours.checkOut)}까지`],
+    ['체크인', `${dayLabel(item.start)} ${clockLabel(stay.hours.checkIn)}부터`],
+    ['체크아웃', `${dayLabel(item.end)} ${clockLabel(stay.hours.checkOut)}까지`],
     ['객실', `${item.roomName}, ${item.people}명`],
+    ...item.lines.map(({ label, amount }) => [label, won(amount)]),
+    ['총 숙박 요금', won(item.total)],
     ['예약자', `${item.name} · ${item.phone}`],
     ...item.answers.map(({ label, value }) => [label, value]),
-    ...(item.memo ? [['부탁한 말', item.memo]] : []),
-    ['값', won(item.total)],
+    ...(item.memo ? [['요청 사항', item.memo]] : []),
   ]
   return (
     <div className={cn(container, 'grid gap-10 pt-8 pb-20 sm:pt-14 sm:pb-28 lg:grid-cols-[1fr_26rem] lg:gap-20')}>
       <div>
-        <h1 className={pageTitle}>{head.title}</h1>
-        <p className="mt-2 text-body text-soft-foreground">{head.text}</p>
-        {sampleSite ? <p className="mt-5 bg-primary-surface px-4 py-3 text-label text-primary-surface-foreground">실제로 접수되지는 않았고 이 브라우저에만 남아 있어요.</p> : null}
+        <h1 className={pageTitle}>{sampleSite ? '브라우저 저장 내역' : head.title}</h1>
+        {sampleSite ? (
+          <p className="mt-4 bg-primary-surface px-4 py-3 text-label text-primary-surface-foreground">
+            이 브라우저에만 저장했습니다. 숙소에 전송하지 않았으며 실제 예약이나 결제는 없습니다.
+            <span className="mt-1 block font-semibold">체험 상태 · {head.title}</span>
+          </p>
+        ) : (
+          <p className="mt-2 text-body text-soft-foreground">{head.text}</p>
+        )}
         <dl className="mt-7 divide-y divide-border border-y border-border">
           {rows.map(([name, value]) => (
             <div key={name} className="grid gap-0.5 py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-6">
@@ -62,18 +69,18 @@ export function BookingCard({ booking: item, stay, room }: { booking: Booking; s
               <li key={day} className="text-center text-caption text-muted-foreground tabular-nums"><Moon day={day} className="mb-1 size-10" />{Number(day.slice(8))}일</li>
             ))}
           </ul>
-          {live ? (
+          {!sampleSite && item.status === 'confirmed' ? (
             <>
               <h2 className="mt-7 border-t border-border pt-6 text-title-md">입금 계좌</h2>
               <p className="mt-2 text-body tabular-nums">{stay.bank.bank} {stay.bank.account}</p>
-              <p className="text-label text-muted-foreground">{stay.bank.holder}{item.status === 'requested' ? ' · 확정된 다음 보내 주세요' : ''}</p>
+              <p className="text-label text-muted-foreground">{stay.bank.holder}</p>
             </>
           ) : null}
           {item.status === 'confirmed' ? (
             <>
-              <h2 className="mt-7 border-t border-border pt-6 text-title-md">오늘 취소하면</h2>
-              <p className="mt-2 text-body tabular-nums">{won(refund.back)}을 돌려드려요</p>
-              {refund.percent ? <p className="text-label text-muted-foreground">{won(refund.fee)}({refund.percent}%)을 뺀 값이에요</p> : null}
+              <h2 className="mt-7 border-t border-border pt-6 text-title-md">오늘 취소 시 환불액</h2>
+              <p className="mt-2 text-body tabular-nums">{won(refund.back)}</p>
+              {refund.percent ? <p className="text-label text-muted-foreground">취소 수수료 {won(refund.fee)}({refund.percent}%) 차감</p> : null}
             </>
           ) : null}
         </div>

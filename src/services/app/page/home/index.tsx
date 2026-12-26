@@ -17,8 +17,8 @@ export default function Home() {
     <>
       <Hero stay={info} rooms={rooms} />
       <NightStrip rooms={rooms} />
-      <NoticeLine notice={info.notice} />
       <RoomDoors rooms={rooms} />
+      <NoticeLine notice={info.notice} />
       <YardSection yard={info.yard} />
       <DaySection day={info.day} />
       <VillageSection stay={info} />

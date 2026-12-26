@@ -15,7 +15,7 @@ import { Moon } from './moon'
 export type StayPick = { start: Day | null; end: Day | null }
 
 /**
- * 밤마다의 값과 마감이 보이는 달력. 들어오는 날, 나가는 날을 차례로 누른다.
+ * 밤마다의 값과 마감이 보이는 달력. 체크인, 체크아웃 날짜를 차례로 누른다.
  * 들어올 수 없는 날은 첫 화면과 똑같이 마감으로 적고, 들어오는 날을 고른 뒤에는 이어서 묵을 수 있는 밤의 값을 보여 준다.
  * rooms 에 여러 방을 넣으면 그 가운데 가장 낮은 값을 보여 주고, 한 방이라도 되는 날만 누를 수 있다.
  * stacked 면 휴대폰에서 달을 넘기지 않고 아래로 이어서 본다.
@@ -122,7 +122,7 @@ function DayCell({ day, column, night, past, leaving, enabled, dimmed, value, on
   const open = night?.state === 'open'
   const full = !past && night !== undefined && !open
   // 찬 밤이라도 그날 아침에 나갈 수는 있다.
-  const note = past || !night ? '' : day === end ? '나감' : day === start ? '들어옴' : leaving && !open ? '나가는 날' : nightNote(night)
+  const note = past || !night ? '' : day === end ? '퇴실' : day === start ? '입실' : leaving && !open ? '퇴실만' : nightNote(night)
   const moon = !past && moonName(day) === '보름'
   return (
     <button
@@ -132,7 +132,7 @@ function DayCell({ day, column, night, past, leaving, enabled, dimmed, value, on
       aria-pressed={edge}
       onClick={() => onPick(day)}
       style={column ? { gridColumnStart: column } : undefined}
-      aria-label={[dayLabel(day), leaving && !open ? '나가는 날로 고를 수 있어요' : open ? `1박 ${won(night.price)}` : full ? note : '', moon ? moonLabel(day) : ''].filter(Boolean).join(', ')}
+      aria-label={[dayLabel(day), leaving && !open ? '체크아웃만 가능' : open ? `1박 ${won(night.price)}` : full ? note : '', moon ? moonLabel(day) : ''].filter(Boolean).join(', ')}
       className={cn(
         'relative flex h-[4.25rem] flex-col items-center justify-start pt-1 text-center transition-colors duration-fast outline-none disabled:cursor-default',
         focusRing,

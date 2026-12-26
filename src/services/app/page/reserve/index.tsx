@@ -15,7 +15,7 @@ import { NextBar } from './next-bar'
 import { PeopleStep } from './people-step'
 import { RoomStep } from './room-step'
 import { Steps } from './steps'
-import { Summary } from './summary'
+import { PriceLines, Summary } from './summary'
 import { STEPS, useDraft } from './use-draft'
 
 /** 날짜 → 객실 → 인원 → 예약자 → 확인. 고른 것은 주소에, 예약자 정보는 이 화면에만 둔다. */
@@ -41,7 +41,7 @@ export default function Reserve() {
       name: guest.name.trim() ? undefined : '이름을 적어 주세요.',
       phone: phone.success ? undefined : '전화번호를 확인해 주세요.',
       answers: 'error' in read ? read.error : undefined,
-      agreed: guest.agreed ? undefined : '동의해야 신청할 수 있어요.',
+      agreed: guest.agreed ? undefined : '계속하려면 동의가 필요합니다.',
     }
     setErrors(found)
     const first = (['name', 'phone', 'answers', 'agreed'] as const).find((key) => found[key])
@@ -83,6 +83,9 @@ export default function Reserve() {
           ) : null}
           {step === 'confirm' && room && start && end && people ? (
             <ConfirmStep draft={{ start, end, room, people }} guest={guest} questions={questions} stay={info} />
+          ) : null}
+          {price && (step === 'people' || step === 'confirm') ? (
+            <div className="lg:hidden" aria-live="polite"><PriceLines price={price} /></div>
           ) : null}
         </div>
         <Summary {...bar} />

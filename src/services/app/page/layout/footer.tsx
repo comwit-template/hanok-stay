@@ -32,7 +32,7 @@ export function Footer({ stay }: { stay: Stay }) {
           </address>
         </div>
         <nav aria-label="아래 메뉴" className="flex flex-wrap content-start gap-x-6 text-label">
-          {[['/rooms', '객실'], ['/around', '둘레'], ['/location', '오시는 길'], ['/booking', '예약 확인']].map(([href, label]) => (
+          {[['/rooms', '객실'], ['/around', '주변 안내'], ['/location', '오시는 길'], ['/booking', '예약 확인']].map(([href, label]) => (
             <Link key={href} href={href} className="flex min-h-11 items-center underline-offset-4 hover:underline">{label}</Link>
           ))}
         </nav>

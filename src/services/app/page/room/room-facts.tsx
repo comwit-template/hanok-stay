@@ -29,13 +29,13 @@ export function RoomFacts({ room, stay }: { room: Room; stay: Stay }) {
           </div>
         ))}
       </dl>
-      <Part title="잠자리">
+      <Part title="침구">
         <ul className="space-y-1.5">
           {room.beds.map((bed) => (
             <li key={bed.name}><span className="text-foreground">{bed.name}</span>{bed.note ? <span className="ml-3 text-label text-muted-foreground">{bed.note}</span> : null}</li>
           ))}
         </ul>
-        {room.extraPrice ? <p className="mt-3 text-label">{room.basePeople}명이 넘으면 한 분마다 하룻밤 {won(room.extraPrice)}을 더해요.</p> : null}
+        {room.extraPrice ? <p className="mt-3 text-label">기준 {room.basePeople}명 초과 시 1인당 1박에 {won(room.extraPrice)}을 추가합니다.</p> : null}
       </Part>
       {room.facilities.length ? (
         <Part title="시설">
@@ -46,9 +46,10 @@ export function RoomFacts({ room, stay }: { room: Room; stay: Stay }) {
       ) : null}
       <Part title="이용 안내">
         <ul className="space-y-2.5">
-          <li>{clockLabel(stay.hours.checkIn)}부터 들어오고 {clockLabel(stay.hours.checkOut)}까지 나가요.</li>
+          <li>체크인은 {clockLabel(stay.hours.checkIn)}부터, 체크아웃은 {clockLabel(stay.hours.checkOut)}까지입니다.</li>
+          <li>최소 {room.minNights}박부터 최대 {room.maxNights}박까지 예약할 수 있습니다.</li>
           {room.notes.map((note) => <li key={note}>{note}</li>)}
-          {stay.house.slice(1).map((guide) => <li key={guide.title}>{guide.text}</li>)}
+          {stay.house.map((guide) => <li key={guide.title}>{guide.text}</li>)}
         </ul>
       </Part>
       <Part title="취소와 환불"><RefundTable refund={stay.refund} /></Part>

@@ -16,7 +16,10 @@ export function NightStrip({ rooms }: { rooms: Room[] }) {
   if (failed) return null
   const strip = nights && today ? arrivalNights(nights, today).slice(0, NIGHTS) : null
   return (
-    <section aria-label="앞으로 두 주의 밤" className="border-b border-border bg-card">
+    <section aria-label="2주간의 1박 최저 요금" className="border-b border-border bg-card">
+      <p className={cn(container, 'pt-4 text-label text-soft-foreground lg:text-center')}>
+        <strong className="font-semibold">1박 최저 요금</strong> · 체크인 날짜를 선택해 주세요.
+      </p>
       <div className="mx-auto max-w-[1280px] lg:px-8">
         <ul className="no-scrollbar flex snap-x snap-proximity scroll-px-5 overflow-x-auto px-5 lg:grid lg:grid-cols-14 lg:px-0">
           {strip
@@ -35,7 +38,7 @@ export function NightStrip({ rooms }: { rooms: Room[] }) {
                 return (
                   <li key={night.day} className="shrink-0">
                     {free ? (
-                      <Link href={`/reserve?in=${night.day}`} aria-label={`${dayLabel(night.day)} 밤, ${shortWon(night.price)} 원부터`} className={cn(cell, 'transition-colors hover:bg-secondary', focusRing)}>
+                      <Link href={`/reserve?in=${night.day}`} aria-label={`${dayLabel(night.day)} 체크인, 1박 ${shortWon(night.price)} 원부터`} className={cn(cell, 'transition-colors hover:bg-secondary', focusRing)}>
                         {body}
                       </Link>
                     ) : (
@@ -54,7 +57,6 @@ export function NightStrip({ rooms }: { rooms: Room[] }) {
               ))}
         </ul>
       </div>
-      <p className={cn(container, 'pb-4 text-caption text-muted-foreground lg:text-center')}>그날 뜨는 달과 가장 낮은 하룻밤 값이에요.<span className="hidden sm:inline"> 밤을 누르면 그날부터 골라요.</span></p>
     </section>
   )
 }

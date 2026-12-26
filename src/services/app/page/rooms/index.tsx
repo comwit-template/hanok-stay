@@ -23,12 +23,12 @@ export default function Rooms() {
 }
 
 function RoomRow({ room, flipped }: { room: Room; flipped: boolean }) {
-  const people = room.basePeople === room.maxPeople ? `${room.maxPeople}명` : `${room.basePeople}명, 최대 ${room.maxPeople}명`
+  const people = room.basePeople === room.maxPeople ? `기준·최대 ${room.maxPeople}명` : `기준 ${room.basePeople}명, 최대 ${room.maxPeople}명`
   const facts = [
     ['인원', people],
     ['크기', room.size],
-    ['잠자리', room.beds.map((bed) => bed.name).join(', ')],
-    ['숙박', `${room.minNights}박부터 ${room.maxNights}박까지`],
+    ['침구', room.beds.map((bed) => bed.name).join(', ')],
+    ['숙박', `${room.minNights}~${room.maxNights}박`],
   ]
   return (
     <li className={cn('grid gap-6 lg:items-end lg:gap-14', flipped ? 'lg:grid-cols-[1fr_1.65fr]' : 'lg:grid-cols-[1.65fr_1fr]')}>
@@ -48,11 +48,11 @@ function RoomRow({ room, flipped }: { room: Room; flipped: boolean }) {
           ))}
         </dl>
         <div className="mt-6 flex items-center justify-between gap-4">
-          <p><span className="text-title-lg font-semibold tabular-nums">{won(room.fromPrice)}</span><span className="text-label text-muted-foreground"> 부터</span></p>
+          <p>1박 <span className="text-title-lg font-semibold tabular-nums">{won(room.fromPrice)}</span><span className="text-label text-muted-foreground">부터</span></p>
           <span className="flex items-center gap-5">
             <Link href={`/rooms/${room.slug}`} className={cn(textLink, 'hidden sm:inline-flex')}>자세히</Link>
             <Button asChild className="h-12 px-6">
-              <Link href={`/rooms/${room.slug}#dates`}>날짜 고르기</Link>
+              <Link href={`/rooms/${room.slug}#dates`}>날짜 선택</Link>
             </Button>
           </span>
         </div>

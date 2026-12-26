@@ -4,7 +4,7 @@ import brand from "@/lib/brand.json";
 export const siteConfig = {
   name: brand.name,
   title: `${brand.name} | 한옥 세 채에서 보내는 하룻밤`,
-  description: "비 갠 마당과 달을 마주 보는 한옥 스테이. 밤마다의 값과 빈 방을 달력에서 보고 바로 예약을 신청하세요.",
+  description: "한옥 세 채의 인원과 1박 요금을 비교하고 원하는 날짜에 예약 가능한 객실과 총 숙박 요금을 확인하세요.",
   /** 1200×630, public/og.png */
   ogImage: "/og.png",
   locale: "ko_KR",

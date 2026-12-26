@@ -9,16 +9,23 @@ import type { Guest } from './guest-step'
 export function ConfirmStep({ draft, guest, questions, stay }: { draft: { start: string; end: string; room: Room; people: number }; guest: Guest; questions: Question[]; stay: Stay }) {
   const { start, end, room, people } = draft
   const rows = [
-    ['들어오는 날', `${dayLabel(start)} ${clockLabel(stay.hours.checkIn)}부터`],
-    ['나가는 날', `${dayLabel(end)} ${clockLabel(stay.hours.checkOut)}까지`],
+    ['체크인', `${dayLabel(start)} ${clockLabel(stay.hours.checkIn)}부터`],
+    ['체크아웃', `${dayLabel(end)} ${clockLabel(stay.hours.checkOut)}까지`],
     ['객실', `${room.name}, ${people}명, ${daysBetween(start, end)}박`],
     ['예약자', [guest.name, guest.phone].filter(Boolean).join(' · ')],
     ...questions.flatMap(({ id, label }) => (guest.answers[id] ? [[label, guest.answers[id]]] : [])),
-    ...(guest.memo.trim() ? [['부탁할 말', guest.memo]] : []),
+    ...(guest.memo.trim() ? [['요청 사항', guest.memo]] : []),
   ]
   return (
     <>
-      <h1 className={pageTitle}>이대로 신청할까요?</h1>
+      <h1 className={pageTitle}>신청 내용 확인</h1>
+      {sampleSite ? (
+        <p className="mt-4 bg-primary-surface px-4 py-3 text-label text-primary-surface-foreground">
+          이 브라우저에만 저장합니다. 숙소에 신청서를 보내지 않으며 실제 예약이나 결제는 없습니다.
+        </p>
+      ) : (
+        <p className="mt-4 text-body text-soft-foreground">숙소에서 전화나 문자로 예약 확정 여부를 안내합니다. 확정 후 안내받은 계좌로 숙박 요금을 입금해 주세요.</p>
+      )}
       <dl className="mt-7 divide-y divide-border border-y border-border">
         {rows.map(([name, value]) => (
           <div key={name} className="grid gap-0.5 py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-6">
@@ -27,11 +34,8 @@ export function ConfirmStep({ draft, guest, questions, stay }: { draft: { start:
           </div>
         ))}
       </dl>
-      <h2 className="mt-9 text-title-md">신청한 다음에는</h2>
-      <p className="mt-2 text-body text-soft-foreground">주인이 확인하고 예약을 확정한 뒤 전화나 문자로 알려드려요. 값은 확정된 다음 계좌로 보내 주세요.</p>
       <h2 className="mt-7 mb-3 text-title-md">취소와 환불</h2>
       <div className="text-soft-foreground"><RefundTable refund={stay.refund} only={refundColumn(stay.refund, start)} /></div>
-      {sampleSite ? <p className="mt-8 bg-primary-surface px-4 py-3 text-label text-primary-surface-foreground">지금은 신청해도 숙소에 접수되지 않고 이 브라우저에만 남아요.</p> : null}
     </>
   )
 }

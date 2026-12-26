@@ -21,7 +21,7 @@ export function VillageSection({ stay }: { stay: Stay }) {
           ))}
         </ul>
         <p className="mt-4 flex gap-6">
-          <Link href="/around" className={textLink}>둘레 보기</Link>
+          <Link href="/around" className={textLink}>주변 안내</Link>
           <Link href="/location" className={textLink}>오시는 길</Link>
         </p>
       </div>
